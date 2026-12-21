@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajiv Print Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#102b59;color:white;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:9px 0 0}
+.hero{background:#dbeafe;padding:25px 18px;text-align:center}
+.hero h2{color:#123b78}
+.container{max-width:850px;margin:auto;padding:18px}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.service{background:white;padding:20px 10px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #0001}
+.service b{display:block;margin-top:8px}
+.panel{background:white;padding:20px;border-radius:12px;margin-top:20px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:16px}
+button,.btn{display:inline-block;background:#1456a0;color:white;border:0;padding:13px 18px;border-radius:8px;text-decoration:none;font-size:16px;cursor:pointer}
+.whatsapp{background:#168b48;width:100%;text-align:center}
+footer{text-align:center;padding:22px;background:#102b59;color:white;margin-top:25px}
+.small{font-size:13px;color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Rajiv Print Portal</h1>
+<p>राजीव CSC सेंटर | आपका अपना डिजिटल सेवा केंद्र</p>
+<p>CSC ID: 451733350012</p>
+</header>
+
+<section class="hero">
+<h2>आपकी सभी प्रिंटिंग सेवाएँ एक जगह</h2>
+<p>ऑनलाइन आवेदन और प्रिंटिंग सेवा के लिए संपर्क करें।</p>
+<a class="btn whatsapp" href="https://wa.me/919798702361">WhatsApp पर संपर्क करें</a>
+</section>
+
+<div class="container">
+<h2>हमारी सेवाएँ</h2>
+<div class="services">
+<div class="service">🪪<b>आधार सेवा</b><small>अधिकृत सेवाओं के लिए</small></div>
+<div class="service">💳<b>PAN कार्ड</b><small>आवेदन एवं प्रिंट</small></div>
+<div class="service">🗳️<b>Voter कार्ड</b><small>प्रिंटिंग सेवा</small></div>
+<div class="service">📄<b>फोटो और PDF प्रिंट</b><small>ब्लैक एंड व्हाइट / कलर</small></div>
+<div class="service">🎓<b>सर्टिफिकेट प्रिंट</b><small>दस्तावेज प्रिंटिंग</small></div>
+<div class="service">🚆<b>ट्रेन टिकट</b><small>उपलब्ध अधिकृत बुकिंग सेवा</small></div>
+</div>
+
+<div class="panel">
+<h2>ऑर्डर / पूछताछ करें</h2>
+<form id="orderForm">
+<input id="name" placeholder="आपका नाम" required>
+<input id="phone" type="tel" placeholder="मोबाइल नंबर" required>
+<select id="service" required>
+<option value="">सेवा चुनें</option>
+<option>फोटो प्रिंट</option>
+<option>PDF प्रिंट</option>
+<option>PAN कार्ड प्रिंट</option>
+<option>Voter कार्ड प्रिंट</option>
+<option>सर्टिफिकेट प्रिंट</option>
+<option>अन्य सेवा</option>
+</select>
+<textarea id="details" placeholder="ऑर्डर की जानकारी"></textarea>
+<button type="submit">WhatsApp से ऑर्डर भेजें</button>
+</form>
+<p class="small">कृपया WhatsApp पर भेजने से पहले जानकारी जाँच लें।</p>
+</div>
+
+<div class="panel">
+<h2>हमसे संपर्क करें</h2>
+<p><b>राजीव CSC सेंटर</b></p>
+<p>मोबाइल: 9798702361</p>
+<a class="btn whatsapp" href="tel:9798702361">कॉल करें</a>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Rajiv Print Portal</p>
+<p>सभी अधिकार सुरक्षित</p>
+</footer>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("name").value;
+const phone=document.getElementById("phone").value;
+const service=document.getElementById("service").value;
+const details=document.getElementById("details").value;
+const message=`नया ऑर्डर\nनाम: ${name}\nमोबाइल: ${phone}\nसेवा: ${service}\nजानकारी: ${details}`;
+window.open("https://wa.me/919798702361?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+</body>
+</html>
