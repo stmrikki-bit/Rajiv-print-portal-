@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajiv Print Portal - Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f9;color:#172033;
+ min-height:100vh;display:grid;place-items:center;padding:18px
+}
+.card{
+ width:100%;max-width:430px;background:white;
+ padding:28px;border-radius:18px;
+ box-shadow:0 8px 35px #0001
+}
+.logo{text-align:center;font-size:27px;font-weight:bold;color:#155eef}
+.sub{text-align:center;color:#64748b;margin:10px 0 25px}
+h2{text-align:center}
+label{display:block;margin:15px 0 7px;font-weight:bold}
+input{
+ width:100%;padding:14px;border:1px solid #cbd5e1;
+ border-radius:9px;font-size:16px
+}
+button{
+ width:100%;padding:14px;margin-top:18px;
+ border:0;border-radius:9px;background:#155eef;
+ color:white;font-size:16px;font-weight:bold;cursor:pointer
+}
+.logout{background:#dc2626}
+#dashboard{display:none}
+.stats{
+ background:#eff6ff;padding:18px;border-radius:12px;
+ margin:15px 0;text-align:center
+}
+#message{text-align:center;margin-top:15px;color:#dc2626}
+.small{text-align:center;color:#64748b;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<div class="card" id="login">
+ <div class="logo">RAJIV PRINT PORTAL</div>
+ <div class="sub">Secure Administrator Login</div>
+ <h2>Admin Login</h2>
+
+ <label>Admin Gmail</label>
+ <input type="email" id="email" placeholder="Enter your Gmail">
+
+ <label>Password</label>
+ <input type="password" id="password" placeholder="Enter password">
+
+ <button id="loginBtn" onclick="loginAdmin()">Login</button>
+ <div id="message"></div>
+ <div class="small">Authorized Admin Only</div>
+</div>
+
+<div class="card" id="dashboard">
+ <div class="logo">RAJIV PRINT PORTAL</div>
+ <div class="sub">Administrator Dashboard</div>
+ <h2>Welcome Admin!</h2>
+ <div class="stats">
+  <h3>Admin Access Active</h3>
+  <p id="adminEmail"></p>
+  <p>Your account is verified.</p>
+ </div>
+ <button onclick="alert('Order Management will be added next.')">
+  Order Management
+ </button>
+ <button onclick="alert('Customer Management will be added next.')">
+  Customer Management
+ </button>
+ <button onclick="alert('Print Services will be added next.')">
+  Print Services
+ </button>
+ <button class="logout" onclick="logoutAdmin()">Logout</button>
+</div>
+
+<script>
+const SUPABASE_URL = "https://wtxkbdrvdrvvhpxdwfdo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_rtYG9G193BKJNLm_Dh5mWw_fbB7SQQP";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL, SUPABASE_KEY
+);
+
+async function verifyAdmin(user){
+ const {data,error} = await db
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",user.id)
+  .maybeSingle();
+
+ if(error || !data){
+  await db.auth.signOut();
+  throw new Error("आपका अकाउंट Admin में अधिकृत नहीं है।");
+ }
+
+ document.getElementById("login").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("adminEmail").textContent=user.email;
+}
+
+async function loginAdmin(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+ const btn=document.getElementById("loginBtn");
+
+ message.textContent="";
+ if(!email || !password){
+  message.textContent="Gmail और Password भरें।";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="Please wait...";
+
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email,password
+  });
+  if(error) throw error;
+  await verifyAdmin(data.user);
+ }catch(e){
+  message.textContent=e.message || "Login असफल हुआ।";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Login";
+ }
+}
+
+async function logoutAdmin(){
+ await db.auth.signOut();
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("password").value="";
+}
+
+(async()=>{
+ const {data}=await db.auth.getSession();
+ if(data.session){
+  try{await verifyAdmin(data.session.user);}
+  catch(e){document.getElementById("message").textContent=e.message;}
+ }
+})();
+</script>
+</body>
+</html>
